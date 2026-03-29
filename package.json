@@ -1,0 +1,38 @@
+{
+  "name": "pawnsmart-app",
+  "version": "1.0.0",
+  "description": "Hệ thống quản lý cầm đồ chuyên nghiệp",
+  "main": "electron-main.js",
+  "scripts": {
+    "dev": "vite --port 3000 --host 0.0.0.0",
+    "dev-web": "vite --port 3000 --host 0.0.0.0",
+    "dev-electron": "electron .",
+    "start": "concurrently \"npm run dev-web\" \"wait-on http://localhost:3000 && npm run dev-electron\"",
+    "lint": "tsc --noEmit",
+    "build": "vite build",
+    "clean": "rimraf node_modules package-lock.json dist-web && npm install"
+  },
+  "author": "Admin",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^1.38.0",
+    "lucide-react": "^0.474.0",
+    "mssql": "^11.0.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^2.12.0",
+    "tedious": "^18.0.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.2.13",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.2.0",
+    "concurrently": "^8.2.2",
+    "electron": "^25.0.0",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.0.0",
+    "wait-on": "^7.2.0"
+  }
+}

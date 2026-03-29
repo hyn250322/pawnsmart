@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PawnSmart - Quản Lý Cầm Đồ Hiện Đại</title>
+    <script>
+      // Chặn lỗi "Cannot set property fetch of #<Window> which has only a getter"
+      // Thường do polyfill của Vite cố gắng ghi đè window.fetch trong Electron
+      try {
+        var originalFetch = window.fetch;
+        Object.defineProperty(window, 'fetch', {
+          configurable: true,
+          enumerable: true,
+          get: function() { return originalFetch; },
+          set: function(v) { 
+            console.warn('Cố gắng ghi đè window.fetch đã bị chặn để tránh lỗi TypeError.');
+          }
+        });
+      } catch (e) {}
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+      * { font-family: 'Inter', sans-serif !important; }
+      body { 
+        background-color: #f8fafc; 
+        margin: 0; 
+        overflow: hidden;
+      }
+      #root { height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Sử dụng đường dẫn ./ để tránh lỗi tìm kiếm ở gốc ổ đĩa D:\ -->
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>

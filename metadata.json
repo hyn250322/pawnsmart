@@ -1,0 +1,5 @@
+{
+  "name": "pawnshop",
+  "description": "Hệ thống quản lý dịch vụ cầm đồ toàn diện: Quản lý phiếu cầm, khách hàng, dòng tiền và báo cáo tài chính chuyên nghiệp.",
+  "requestFramePermissions": []
+}
